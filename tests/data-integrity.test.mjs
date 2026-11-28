@@ -2332,6 +2332,35 @@ test("AI exports program and companion research are not represented as legal obl
   assert.equal(companions.verifiedAt, "2026-11-28");
 });
 
+test("Canadian procurement guidance, ISO technical draft, and Chinese recommended standard retain distinct statuses", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const canada = regulations.get("canada-federal-ai-security-risk-framework-2026");
+  const iso = regulations.get("iso-iec-dts-25568-genai-risk-draft");
+  const china = regulations.get("china-gbt-47863-genai-social-impact-compliance");
+  const chinaUpdate = updates.get("china-gbt-47863-genai-compliance-standard-2026");
+
+  assert.equal(canada.statusGroup, "指引");
+  assert.match(canada.scope, /聯邦機關/);
+  assert.match(canada.effectiveDate, /未訂獨立法定生效日/);
+  assert.match(canada.action, /AIBOM/);
+  assert.equal(updates.get(canada.id).date, "2026-11-18");
+  assert.equal(updates.get(canada.id).sourceUrl, canada.sourceUrl);
+
+  assert.equal(iso.statusGroup, "草案");
+  assert.match(iso.status, /50\.00.*尚未正式出版/);
+  assert.match(iso.effectiveDate, /沒有法定生效日/);
+  assert.equal(updates.get(iso.id).date, "2026-11-24");
+  assert.match(updates.get(iso.id).keyDate, /非出版日/);
+  assert.equal(updates.get(iso.id).sourceUrl, iso.sourceUrl);
+
+  assert.equal(china.statusGroup, "指引");
+  assert.match(china.status, /現行.*推薦性/);
+  assert.match(china.nextDeadline, /無新增法定期限/);
+  assert.equal(chinaUpdate.date, "2026-08-25");
+  assert.match(chinaUpdate.summary, /已自 2026 年 11 月 1 日實施/);
+});
+
 test("regulatory updates contain actionable compliance analysis", async () => {
   const updates = await readJson("data/updates.json");
   assert.ok(updates.length >= 13);
