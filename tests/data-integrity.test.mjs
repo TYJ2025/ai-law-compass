@@ -65,7 +65,7 @@ test("every represented country has multiple researched instruments", async () =
     assert.ok(count >= 2, `${country} has only ${count} researched instrument`);
   }
 
-  for (const country of ["加拿大", "澳洲", "巴西", "印度"]) {
+  for (const country of ["加拿大", "澳洲", "巴西", "印度", "法國"]) {
     assert.ok(countryCounts.has(country), `missing newly researched jurisdiction: ${country}`);
   }
 });
@@ -75,6 +75,8 @@ test("researched instruments link to official primary sources", async () => {
   const officialHosts = [
     "digital-strategy.ec.europa.eu",
     "eur-lex.europa.eu",
+    "legifrance.gouv.fr",
+    "economie.gouv.fr",
     "cac.gov.cn",
     "miit.gov.cn",
     "meti.go.jp",
@@ -2359,6 +2361,37 @@ test("Canadian procurement guidance, ISO technical draft, and Chinese recommende
   assert.match(china.nextDeadline, /無新增法定期限/);
   assert.equal(chinaUpdate.date, "2026-08-25");
   assert.match(chinaUpdate.summary, /已自 2026 年 11 月 1 日實施/);
+});
+
+test("Australia, France, and Indonesia preserve distinct legislative and guidance stages", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const australia = regulations.get("australia-digital-duty-of-care-2026");
+  const ariane = regulations.get("france-ariane-state-ai-digital-authority-decree-2026");
+  const guide = regulations.get("france-public-procurement-ai-guide-part-1-2026");
+  const indonesia = updates.get("indonesia-copyright-ai-labeling-working-group-2026");
+
+  assert.equal(australia.statusGroup, "尚未生效");
+  assert.match(australia.promulgationDate, /2026-11-25 國會通過.*尚未查得御准/);
+  assert.match(australia.effectiveDate, /御准日起 12 個月後/);
+  assert.match(australia.scope, /AI 聊天機器人/);
+  assert.equal(updates.get(australia.id).sourceUrl, australia.sourceUrl);
+
+  assert.equal(ariane.flag, "FR");
+  assert.equal(ariane.statusGroup, "即將生效");
+  assert.match(ariane.effectiveDate, /2027-01-01（第 6 條）/);
+  assert.equal(ariane.articleCount, "7 條");
+  assert.match(ariane.detailedOverview, /第 4 bis 條/);
+  assert.equal(updates.get(ariane.id).sourceUrl, ariane.sourceUrl);
+
+  assert.equal(guide.statusGroup, "指引");
+  assert.match(guide.articleCount, /42 頁、2 份實務說明及 3 附件/);
+  assert.match(guide.transition, /不把預告當成正式發布/);
+
+  assert.equal(indonesia.jurisdiction, "印尼");
+  assert.match(indonesia.category, /國會研議/);
+  assert.match(indonesia.businessImpact, /非立法通過/);
+  assert.equal(regulations.has(indonesia.id), false);
 });
 
 test("regulatory updates contain actionable compliance analysis", async () => {
