@@ -65,7 +65,7 @@ test("every represented country has multiple researched instruments", async () =
     assert.ok(count >= 2, `${country} has only ${count} researched instrument`);
   }
 
-  for (const country of ["加拿大", "澳洲", "巴西", "印度", "法國"]) {
+  for (const country of ["加拿大", "澳洲", "巴西", "印度", "法國", "越南"]) {
     assert.ok(countryCounts.has(country), `missing newly researched jurisdiction: ${country}`);
   }
 });
@@ -77,6 +77,7 @@ test("researched instruments link to official primary sources", async () => {
     "eur-lex.europa.eu",
     "legifrance.gouv.fr",
     "economie.gouv.fr",
+    "vanban.chinhphu.vn",
     "cac.gov.cn",
     "miit.gov.cn",
     "meti.go.jp",
@@ -2392,6 +2393,45 @@ test("Australia, France, and Indonesia preserve distinct legislative and guidanc
   assert.match(indonesia.category, /國會研議/);
   assert.match(indonesia.businessImpact, /非立法通過/);
   assert.equal(regulations.has(indonesia.id), false);
+});
+
+test("Vietnam separates the AI law, implementing decree and three transition cohorts", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const law = regulations.get("vietnam-ai-law-134-2025");
+  const decree = regulations.get("vietnam-ai-law-implementing-decree-142-2026");
+  const list = regulations.get("vietnam-high-risk-ai-list-decision-33-2026");
+
+  for (const entry of [law, decree, list]) {
+    assert.equal(entry.jurisdiction, "越南");
+    assert.equal(entry.flag, "VN");
+    assert.equal(entry.statusGroup, "生效");
+  }
+  assert.equal(law.articleCount, "35 條");
+  assert.match(law.effectiveDate, /2026-03-01/);
+  assert.match(law.transition, /18 個月.*12 個月/);
+  assert.equal(decree.articleCount, "46 條");
+  assert.match(decree.effectiveDate, /2026-05-01/);
+  assert.match(decree.transition, /替代收件管道.*法律效力相同/);
+  assert.match(list.effectiveDate, /2026-08-15/);
+  assert.match(list.articleCount, /4 條.*46 項/);
+  assert.match(list.transition, /生效前已運作.*2027-09-01 前.*其餘.*2027-03-01 前/);
+  assert.match(list.transition, /生效起 6 個月內.*第 4 條第 3 項同樣須於 2027-03-01 前/);
+  assert.equal(updates.get(list.id).date, "2026-08-15");
+  assert.equal(updates.get(list.id).sourceUrl, list.sourceUrl);
+});
+
+test("the UK G20 proposal and Japan's consultation results do not change existing duties", async () => {
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const uk = updates.get("uk-g20-manchester-compact-frontier-ai-proposal-2026");
+  const japan = updates.get("japan-ai-regulatory-barriers-results-2026");
+
+  assert.equal(uk.date, "2026-11-30");
+  assert.match(uk.category, /政策倡議/);
+  assert.match(uk.summary, /不是已締結協議或新法/);
+  assert.equal(japan.date, "2026-11-27");
+  assert.match(japan.summary, /274 件.*未修改現行法/);
+  assert.match(japan.businessImpact, /不等於主管機關採納/);
 });
 
 test("regulatory updates contain actionable compliance analysis", async () => {
