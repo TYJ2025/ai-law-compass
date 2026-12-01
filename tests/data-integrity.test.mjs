@@ -110,6 +110,7 @@ test("researched instruments link to official primary sources", async () => {
     "leginfo.legislature.ca.gov",
     "insurance.ca.gov",
     "tbs-sct.canada.ca",
+    "parl.ca",
     "canada.ca",
     "priv.gc.ca",
     "industry.gov.au",
@@ -1959,13 +1960,6 @@ test("new policy signals preserve proposal and publication limits", async () => 
   assert.match(australia.keyDate, /法案文本.*尚未公布/);
   assert.match(australia.businessImpact, /政策與立法意向.*不是已提出或生效/);
 
-  const brazil = updates.find(
-    (entry) => entry.id === "brazil-cne-ai-education-directives-homologated-2026",
-  );
-  assert.equal(brazil.date, "2026-11-10");
-  assert.match(brazil.keyDate, /正式決議全文與公報日期仍待核對/);
-  assert.match(brazil.businessImpact, /不得把新聞稿直接等同已刊登法規.*不能先推定 12 個月起算日/);
-
   const edtech = updates.find(
     (entry) => entry.id === "uk-edtech-ai-safety-certification-consultation-2026",
   );
@@ -1973,7 +1967,7 @@ test("new policy signals preserve proposal and publication limits", async () => 
   assert.match(edtech.keyDate, /2027-02-04.*是否強制.*尚未決定/);
   assert.match(edtech.businessImpact, /不是已生效認證、採購禁令或供應商法定義務/);
 
-  for (const entry of [australia, brazil, edtech]) {
+  for (const entry of [australia, edtech]) {
     assert.equal(entry.verifiedAt, "2026-11-11");
   }
 });
@@ -2432,6 +2426,46 @@ test("the UK G20 proposal and Japan's consultation results do not change existin
   assert.equal(japan.date, "2026-11-27");
   assert.match(japan.summary, /274 件.*未修改現行法/);
   assert.match(japan.businessImpact, /不等於主管機關採納/);
+});
+
+test("EU December milestone distinguishes the marking transition from prohibited practices", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const act = regulations.get("eu-ai-act");
+  const omnibus = regulations.get("eu-ai-omnibus-2026");
+  const guidance = regulations.get("eu-article-50-transparency-guidelines");
+  const update = updates.get("eu-ai-act-december-2026-marking-and-prohibitions");
+
+  assert.match(act.transition, /第 111\(4\) 條.*第 50\(2\) 條.*第 5 條新增禁止規則/);
+  assert.match(omnibus.articleCount, /43 項/);
+  assert.match(omnibus.transition, /2026-08-02 前已上市.*第 50\(2\) 條.*第 5\(1\)\(ba\)、\(bb\)/);
+  assert.equal(guidance.statusGroup, "指引");
+  assert.match(guidance.transition, /不是第 50\(4\) 條部署者揭露的展延/);
+  assert.equal(update.date, "2026-12-02");
+  assert.equal(update.sourceUrl, omnibus.sourceUrl);
+});
+
+test("Brazil's education resolution is in force while Canada's federal procurement bill remains a draft", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const brazil = regulations.get("brazil-cne-ai-education-resolution-1-2026");
+  const history = updates.get("brazil-cne-ai-education-directives-homologated-2026");
+  const canada = regulations.get("canada-c43-digital-transformation-canada-act-draft-2026");
+
+  assert.equal(brazil.statusGroup, "生效");
+  assert.equal(brazil.articleCount, "47 條");
+  assert.match(brazil.effectiveDate, /2026-11-12（第 47 條/);
+  assert.match(brazil.transition, /12 個月.*第 41 條禁止用途不適用/);
+  assert.equal(history.date, "2026-11-10");
+  assert.match(history.keyDate, /2026-11-12 正式刊登與生效/);
+  assert.equal(history.sourceUrl, brazil.sourceUrl);
+
+  assert.equal(canada.statusGroup, "草案");
+  assert.match(canada.status, /二讀階段.*未生效/);
+  assert.match(canada.promulgationDate, /2026-11-26.*11-30/);
+  assert.match(canada.articleCount, /28 條、2 附表/);
+  assert.match(canada.transition, /第 494 條擬延續既有.*未定企業/);
+  assert.equal(updates.get(canada.id).sourceUrl, canada.sourceUrl);
 });
 
 test("regulatory updates contain actionable compliance analysis", async () => {

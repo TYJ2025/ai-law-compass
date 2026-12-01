@@ -93,6 +93,13 @@ const deadlineItems = [
     kind: "推薦性標準",
   },
   {
+    jurisdiction: "歐盟",
+    flag: "EU",
+    title: "既有合成輸出標記與第 5 條新增禁令",
+    date: "2026-12-02",
+    kind: "法定適用節點",
+  },
+  {
     jurisdiction: "美國・科羅拉多州",
     flag: "US",
     title: "ADMT 主要義務開始適用",
