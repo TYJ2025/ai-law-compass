@@ -2468,6 +2468,45 @@ test("Brazil's education resolution is in force while Canada's federal procureme
   assert.equal(updates.get(canada.id).sourceUrl, canada.sourceUrl);
 });
 
+test("Vietnam banking AI circular preserves phased duties and risk thresholds", async () => {
+  const regulations = await readRegulations();
+  const updates = await readJson("data/updates.json");
+  const circular = regulations.find((entry) => entry.id === "vietnam-sbv-banking-ai-circular-53-2026");
+  const update = updates.find((entry) => entry.id === circular.id);
+
+  assert.equal(circular.statusGroup, "生效");
+  assert.equal(circular.articleCount, "25 條");
+  assert.match(circular.effectiveDate, /2026-11-15/);
+  assert.match(circular.scope, /未整合業務流程或資訊系統.*不在本通函範圍/);
+  assert.match(circular.transition, /第 14 條.*2027-01-01.*第 24 條.*2027-03-01/);
+  assert.match(circular.transition, /2027-09-01.*持有高風險 AI 的機構不適用該人力延後/);
+  assert.ok(circular.keyPoints.some((point) => /超過 1,000 萬.*超過 2,000 萬.*超過 5,000 萬.*超過 1 億/.test(point)));
+  assert.ok(circular.keyPoints.some((point) => /達 5,000 萬.*不是低於門檻即可自動交易的許可/.test(point)));
+  assert.equal(update.date, "2026-11-15");
+  assert.equal(update.sourceUrl, circular.sourceUrl);
+});
+
+test("New Mexico is a distinct civil filing and OECD product safety guidance is non-binding", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const newMexico = updates.get("us-new-mexico-grok-consumer-protection-complaint-2026");
+  const oecd = regulations.get("oecd-digital-consumer-product-health-safety-2026");
+
+  assert.ok(updates.has("us-oregon-virginia-grok-state-consumer-protection-suits-2026"));
+  assert.equal(newMexico.date, "2026-12-01");
+  assert.match(newMexico.category, /已起訴、未判決/);
+  assert.match(newMexico.keyDate, /D-101-CV-2026-03299/);
+  assert.match(newMexico.summary, /州方指控，不是法院認定/);
+  assert.ok(newMexico.keyPoints.some((point) => /不是已裁罰金額/.test(point)));
+  assert.equal(new URL(newMexico.sourceUrl).hostname, "nmdoj.gov");
+
+  assert.equal(oecd.statusGroup, "指引");
+  assert.match(oecd.articleCount, /95 頁、4 章/);
+  assert.match(oecd.transition, /不創設產品召回、通報或上市條件/);
+  assert.equal(updates.get(oecd.id).date, "2026-12-01");
+  assert.equal(updates.get(oecd.id).sourceUrl, oecd.sourceUrl);
+});
+
 test("regulatory updates contain actionable compliance analysis", async () => {
   const updates = await readJson("data/updates.json");
   assert.ok(updates.length >= 13);
