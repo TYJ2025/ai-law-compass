@@ -995,17 +995,23 @@ test("UK Google Search AI measures preserve final and draft legal status", async
     (regulation) => regulation.id === "uk-google-search-publisher-ai-conduct-requirement",
   );
 
-  assert.equal(requirement.statusGroup, "即將生效");
+  assert.equal(requirement.statusGroup, "生效");
   assert.equal(requirement.promulgationDate, "2026-06-03");
   assert.match(requirement.effectiveDate, /2026-12-03.*2027-03-03/);
-  assert.match(requirement.articleCount, /9 項.*5 頁.*47 頁/);
+  assert.match(requirement.articleCount, /9 段.*5 頁.*47 頁/);
   assert.match(requirement.scope, /直接受規範者.*Google.*出版者.*不.*直接義務主體/);
   assert.match(requirement.transition, /2030-10-10/);
   assert.ok(requirement.keyPoints.some((point) => /Gemini Assistant.*Vertex AI API/.test(point)));
   assert.ok(requirement.keyPoints.some((point) => /不得.*降權/.test(point)));
-  assert.equal(requirement.verifiedAt, "2026-09-24");
+  assert.equal(requirement.verifiedAt, "2026-12-04");
 
   const updates = await readJson("data/updates.json");
+  const commencement = updates.find(
+    (entry) => entry.id === "uk-google-search-publisher-ai-commencement-2026",
+  );
+  assert.equal(commencement.date, "2026-12-03");
+  assert.match(commencement.keyDate, /2027-03-03.*逐頁/);
+  assert.match(commencement.affectedCompanies, /Google 是直接義務主體/);
   const consultation = updates.find(
     (entry) => entry.id === "uk-cma-ai-search-user-choice-consultation-2026",
   );
@@ -2366,11 +2372,16 @@ test("Australia, France, and Indonesia preserve distinct legislative and guidanc
   const guide = regulations.get("france-public-procurement-ai-guide-part-1-2026");
   const indonesia = updates.get("indonesia-copyright-ai-labeling-working-group-2026");
 
-  assert.equal(australia.statusGroup, "尚未生效");
-  assert.match(australia.promulgationDate, /2026-11-25 國會通過.*尚未查得御准/);
-  assert.match(australia.effectiveDate, /御准日起 12 個月後/);
+  assert.equal(australia.statusGroup, "生效");
+  assert.match(australia.status, /部分生效.*核心義務尚未適用/);
+  assert.match(australia.promulgationDate, /2026-12-02 御准.*2026-12-03 正式登錄/);
+  assert.match(australia.effectiveDate, /2026-12-03（附表 1、4）.*2027-12-02（附表 2、3）/);
+  assert.equal(australia.articleCount, "3 條正文、4 份附表");
   assert.match(australia.scope, /AI 聊天機器人/);
-  assert.equal(updates.get(australia.id).sourceUrl, australia.sourceUrl);
+  const assent = updates.get("australia-digital-duty-of-care-assent-2026");
+  assert.equal(assent.date, "2026-12-03");
+  assert.equal(assent.sourceUrl, australia.sourceUrl);
+  assert.equal(updates.get(australia.id).date, "2026-11-27");
 
   assert.equal(ariane.flag, "FR");
   assert.equal(ariane.statusGroup, "即將生效");
@@ -2505,6 +2516,23 @@ test("New Mexico is a distinct civil filing and OECD product safety guidance is 
   assert.match(oecd.transition, /不創設產品召回、通報或上市條件/);
   assert.equal(updates.get(oecd.id).date, "2026-12-01");
   assert.equal(updates.get(oecd.id).sourceUrl, oecd.sourceUrl);
+});
+
+test("Korean AI information reuse distinguishes the enacted law, decree draft and local ordinance", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const law = regulations.get("south-korea-pipa-ai-development-exception-act-21910");
+  const draft = updates.get("south-korea-pipa-ai-development-enforcement-decree-draft-2026");
+  const busan = updates.get("south-korea-busan-ai-basic-ordinance-8034");
+  assert.equal(law.statusGroup, "即將生效");
+  assert.match(law.effectiveDate, /^2027-03-09/);
+  assert.match(law.articleCount, /4 條.*第 28 條之 12 至之 15/);
+  assert.match(law.summary, /PIPC 審議及決議/);
+  assert.match(draft.category, /草案.*未生效/);
+  assert.match(draft.keyDate, /2027-01-04.*2027-03-09/);
+  assert.equal(busan.date, "2026-12-02");
+  assert.match(busan.category, /地方自治條例.*施行/);
+  assert.match(busan.businessImpact, /不是私人企業申報期限/);
 });
 
 test("regulatory updates contain actionable compliance analysis", async () => {
