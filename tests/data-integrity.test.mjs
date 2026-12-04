@@ -108,6 +108,7 @@ test("researched instruments link to official primary sources", async () => {
     "federalregister.gov",
     "govinfo.gov",
     "leginfo.legislature.ca.gov",
+    "courts.wa.gov",
     "insurance.ca.gov",
     "tbs-sct.canada.ca",
     "parl.ca",
@@ -2533,6 +2534,35 @@ test("Korean AI information reuse distinguishes the enacted law, decree draft an
   assert.equal(busan.date, "2026-12-02");
   assert.match(busan.category, /地方自治條例.*施行/);
   assert.match(busan.businessImpact, /不是私人企業申報期限/);
+});
+
+test("December updates distinguish an open ethics proposal, voluntary guidance and Taiwan's agency targets", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const washington = regulations.get("us-washington-rpc-ai-comments-draft-2026");
+  const canada = regulations.get("canada-caisi-ai-agent-containment-guidelines-2026");
+  const taiwan = regulations.get("taiwan-ai-basic-act");
+  const taiwanMilestones = updates.get("taiwan-moda-ai-sector-regulatory-adjustment-milestones-2026");
+
+  assert.equal(washington.statusGroup, "草案");
+  assert.match(washington.articleCount, /11 條規則.*17 頁/);
+  assert.match(washington.effectiveDate, /未定生效日/);
+  assert.match(washington.transition, /2027 年 1 月.*2027-04-30/);
+  assert.equal(updates.get(washington.id).date, "2026-12-03");
+  assert.match(updates.get(washington.id).whatChanged, /未採納草案/);
+
+  assert.equal(canada.statusGroup, "指引");
+  assert.match(canada.articleCount, /26 頁、4 章/);
+  assert.match(canada.effectiveDate, /無法定生效日/);
+  assert.equal(updates.get(canada.id).date, "2026-11-30");
+  assert.equal(updates.get(canada.id).sourceUrl, canada.sourceUrl);
+
+  assert.equal(taiwan.articleCount, "20 條");
+  assert.equal(taiwan.effectiveDate, "2026-01-14");
+  assert.match(taiwan.transition, /施行後二年內.*2028-01-13 前.*不是企業/);
+  assert.ok(taiwan.keyPoints.some((point) => /會商數發部認定為高風險.*警語/.test(point)));
+  assert.match(taiwanMilestones.whatChanged, /不是基本法直接寫出的日期/);
+  assert.match(taiwanMilestones.businessImpact, /現行.*義務不因調適而暫停/);
 });
 
 test("regulatory updates contain actionable compliance analysis", async () => {
