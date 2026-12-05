@@ -128,6 +128,7 @@ test("researched instruments link to official primary sources", async () => {
     "pib.gov.in",
     "meity.gov.in",
     "trai.gov.in",
+    "rbi.org.in",
     "iso.org",
     "fsb.org",
     "oecd.org",
@@ -336,11 +337,11 @@ test("US DOJ SI task force remains an internal enforcement signal without invent
   assert.match(taskForce.effectiveDate, /2026-10-13/);
   assert.match(taskForce.articleCount, /2頁.*6項核心職能/);
   assert.match(taskForce.scope, /司法部.*不是.*新合規義務/);
-  assert.ok(taskForce.keyPoints.some((point) => /起訴指引.*合規措施評估.*尚未公布/.test(point)));
+  assert.ok(taskForce.keyPoints.some((point) => /起訴指引.*合規措施評估.*2026-12-03.*另行發布/.test(point)));
   assert.ok(taskForce.keyPoints.some((point) => /政府內部程序.*不是企業自行申報義務/.test(point)));
   assert.ok(taskForce.keyPoints.some((point) => /不創設私人.*權利.*沒有直接新增罰則/.test(point)));
   assert.equal(new URL(taskForce.sourceUrl).hostname, "www.justice.gov");
-  assert.equal(taskForce.verifiedAt, "2026-11-06");
+  assert.equal(taskForce.verifiedAt, "2026-12-06");
 
   const updates = await readJson("data/updates.json");
   const update = updates.find(
@@ -2563,6 +2564,34 @@ test("December updates distinguish an open ethics proposal, voluntary guidance a
   assert.ok(taiwan.keyPoints.some((point) => /會商數發部認定為高風險.*警語/.test(point)));
   assert.match(taiwanMilestones.whatChanged, /不是基本法直接寫出的日期/);
   assert.match(taiwanMilestones.businessImpact, /現行.*義務不因調適而暫停/);
+});
+
+test("December RBI and DOJ guidance preserves scope, applicability, and publication milestones", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const rbi = regulations.get("india-rbi-model-risk-management-guidance-2026");
+  const doj = regulations.get("us-doj-ai-corporate-compliance-prosecutorial-guidance-2026");
+  const eba = updates.get("eu-eba-innovation-trends-ai-provider-concentration-2026");
+  const shield = updates.get("taiwan-anti-fraud-shield-3-ai-policy-2026");
+
+  assert.equal(rbi.statusGroup, "指引");
+  assert.equal(rbi.articleCount, "6 章、60 個編號段落");
+  assert.match(rbi.scope, /11 類.*外國銀行.*固定規則/);
+  assert.match(rbi.effectiveDate, /未另列統一施行日/);
+  assert.match(rbi.transition, /取代 2002 年.*RBI Directions/);
+  assert.match(updates.get(rbi.id).businessImpact, /以指令為準/);
+
+  assert.equal(doj.statusGroup, "指引");
+  assert.match(doj.scope, /開發、部署或使用 AI/);
+  assert.match(doj.transition, /不另定企業寬限期、通報期限/);
+  assert.match(doj.detailedOverview, /意外行為本身不能證明犯罪/);
+  assert.equal(updates.get(doj.id).sourceUrl, doj.sourceUrl);
+
+  assert.equal(eba.date, "2026-12-03");
+  assert.match(eba.summary, /86 家.*逾 72%.*不是全市場占比/);
+  assert.match(eba.whatChanged, /另項.*14%.*不代表全都已上線/);
+  assert.match(shield.keyDate, /2027–2028 年政策期程，非企業法定施行日/);
+  assert.match(shield.businessImpact, /未設定業者新的資料共享、申報或阻斷時限/);
 });
 
 test("regulatory updates contain actionable compliance analysis", async () => {
