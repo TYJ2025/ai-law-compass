@@ -13,6 +13,7 @@ type RegulatoryUpdate = (typeof updatesData)[number];
 const jurisdictionOrder = [
   "歐盟",
   "法國",
+  "希臘",
   "臺灣",
   "中國",
   "日本",
@@ -31,6 +32,7 @@ const jurisdictionOrder = [
 const jurisdictionFlags: Record<string, string> = {
   歐盟: "🇪🇺",
   法國: "🇫🇷",
+  希臘: "🇬🇷",
   臺灣: "🇹🇼",
   中國: "🇨🇳",
   日本: "🇯🇵",

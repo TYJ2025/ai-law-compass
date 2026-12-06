@@ -75,6 +75,7 @@ test("researched instruments link to official primary sources", async () => {
   const officialHosts = [
     "digital-strategy.ec.europa.eu",
     "eur-lex.europa.eu",
+    "api.et.gr",
     "legifrance.gouv.fr",
     "economie.gouv.fr",
     "vanban.chinhphu.vn",
@@ -2592,6 +2593,33 @@ test("December RBI and DOJ guidance preserves scope, applicability, and publicat
   assert.match(eba.whatChanged, /另項.*14%.*不代表全都已上線/);
   assert.match(shield.keyDate, /2027–2028 年政策期程，非企業法定施行日/);
   assert.match(shield.businessImpact, /未設定業者新的資料共享、申報或阻斷時限/);
+});
+
+test("December Greek platform, CADA and Chinese agent updates preserve legal status and dates", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const platform = regulations.get("greece-platform-work-algorithmic-management-law-5364-2026");
+  const implementation = regulations.get("greece-ai-act-implementation-law-5321-2026");
+  const cada = regulations.get("eu-cloud-ai-development-act-proposal-2026");
+  const opinion = updates.get("eu-cada-committee-of-the-regions-opinion-2026");
+  const gui = updates.get("china-gui-agent-guiding-document-registration-2026");
+
+  assert.equal(platform.jurisdiction, "希臘");
+  assert.equal(platform.flag, "GR");
+  assert.equal(platform.statusGroup, "生效");
+  assert.match(platform.articleCount, /49 條.*第 1–24 條.*第 8–14 條/);
+  assert.match(platform.effectiveDate, /2026-12-04 一般生效.*第 9 條.*2027-01-01/);
+  assert.match(platform.transition, /第 24 條.*公布後六個月/);
+  assert.equal(updates.get(platform.id).sourceUrl, platform.sourceUrl);
+  assert.match(implementation.articleCount, /58 條.*第 1–26 條/);
+  assert.match(implementation.transition, /2026-12-31.*不是私部門普遍申報期限/);
+  assert.equal(cada.statusGroup, "草案");
+  assert.match(cada.effectiveDate, /尚未生效/);
+  assert.match(opinion.category, /無拘束力/);
+  assert.match(opinion.keyDate, /2026-12-03.*12-04.*尚無生效日/);
+  assert.match(gui.keyDate, /20266056-Z-469.*12 個月.*並非徵詢或合規期限/);
+  assert.match(gui.whatChanged, /正在起草.*未提供.*實施日/);
+  assert.match(gui.background, /GB\/Z 318-2026.*現行指導性技術文件/);
 });
 
 test("regulatory updates contain actionable compliance analysis", async () => {
