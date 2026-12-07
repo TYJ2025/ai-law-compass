@@ -81,6 +81,7 @@ test("researched instruments link to official primary sources", async () => {
     "vanban.chinhphu.vn",
     "cac.gov.cn",
     "miit.gov.cn",
+    "isccc.gov.cn",
     "meti.go.jp",
     "msit.go.kr",
     "law.go.kr",
@@ -105,6 +106,7 @@ test("researched instruments link to official primary sources", async () => {
     "nist.gov",
     "whitehouse.gov",
     "justice.gov",
+    "sec.gov",
     "fda.gov",
     "federalregister.gov",
     "govinfo.gov",
@@ -1233,10 +1235,7 @@ test("Japan AI regulatory-barrier request preserves its consultation-only status
   assert.equal(act.statusGroup, "生效");
   assert.equal(act.articleCount, "28 條");
   assert.match(act.effectiveDate, /2025-06-04.*2025-09-01.*全面/);
-  assert.match(act.transition, /2026-10-02.*政策資訊募集.*不會暫停現行法律.*直接新增企業義務/);
-  assert.match(act.nextDeadline, /2026-10-19.*2026-10-30 17:00.*資訊募集/);
-  assert.ok(act.keyPoints.some((point) => /LLM.*多模態.*代理式.*實體 AI.*不是修法或合規豁免/.test(point)));
-  assert.equal(act.verifiedAt, "2026-10-04");
+  assert.doesNotMatch(act.nextDeadline, /2026-10-30/);
 
   const updates = await readJson("data/updates.json");
   const update = updates.find(
@@ -1245,6 +1244,7 @@ test("Japan AI regulatory-barrier request preserves its consultation-only status
   assert.equal(update.date, "2026-10-02");
   assert.equal(update.verifiedAt, "2026-10-04");
   assert.match(update.keyDate, /2026-10-19.*2026-10-30 17:00/);
+  assert.match(update.affectedCompanies, /LLM.*多模態.*代理式.*實體 AI/);
   assert.match(update.summary, /政策研究.*不是修法、豁免或新企業義務/);
   assert.match(update.businessImpact, /不會暫停現行法.*保證修法.*安全港/);
   assert.equal(new URL(update.sourceUrl).hostname, "www8.cao.go.jp");
@@ -2620,6 +2620,36 @@ test("December Greek platform, CADA and Chinese agent updates preserve legal sta
   assert.match(gui.keyDate, /20266056-Z-469.*12 個月.*並非徵詢或合規期限/);
   assert.match(gui.whatChanged, /正在起草.*未提供.*實施日/);
   assert.match(gui.background, /GB\/Z 318-2026.*現行指導性技術文件/);
+});
+
+test("December LTSE proposal, Japan roadmap and Chinese certification preserve status and scope", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const ltse = regulations.get("us-ltse-long-tail-frontier-ai-listing-proposal-2026");
+  const japan = regulations.get("japan-ai-act");
+  const roadmap = updates.get("japan-ai-digital-interim-reform-roadmap-2026");
+  const agents = regulations.get("china-ccrc-ai-agent-product-certification-2026");
+  const inference = regulations.get("china-ccrc-device-cloud-inference-certification-2026");
+  const launch = updates.get("china-ccrc-ai-agent-and-device-cloud-certification-launch-2026");
+
+  assert.equal(ltse.statusGroup, "草案");
+  assert.match(ltse.effectiveDate, /尚未生效/);
+  assert.match(ltse.articleCount, /1 條 Rule 14\.430.*5 款.*9 頁/);
+  assert.match(ltse.nextDeadline, /2026-12-28.*不是上市合規日/);
+  assert.match(ltse.transition, /不足 90 天.*下一會計年度末/);
+  assert.match(ltse.scope, /10-K、20-F 或 40-F.*自願加入/);
+  assert.match(updates.get(ltse.id).sourceUrl, /govinfo\.gov.*2026-24702/);
+  assert.equal(japan.statusGroup, "生效");
+  assert.equal(japan.articleCount, "28 條");
+  assert.match(japan.transition, /中期整理不會暫停或修改本法/);
+  assert.match(japan.nextDeadline, /2027 年 1 月左右.*非修法公布日或企業合規期限/);
+  assert.match(roadmap.whatChanged, /16,000.*3 月前.*6 月前.*2028 年 3 月/);
+  assert.equal(agents.statusGroup, "指引");
+  assert.equal(inference.statusGroup, "指引");
+  assert.match(agents.articleCount, /通知 4 項.*CCRC-TR-157-2026.*未由通知公布/);
+  assert.match(inference.articleCount, /通知 4 項.*CCRC-TR-155-2026.*未由通知公布/);
+  assert.notEqual(agents.sourceUrl, inference.sourceUrl);
+  assert.match(launch.keyDate, /2026-12-07 公開、落款 12-04.*無全產業法定取證截止日/);
 });
 
 test("regulatory updates contain actionable compliance analysis", async () => {
