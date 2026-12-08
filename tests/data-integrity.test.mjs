@@ -2652,6 +2652,25 @@ test("December LTSE proposal, Japan roadmap and Chinese certification preserve s
   assert.match(launch.keyDate, /2026-12-07 公開、落款 12-04.*無全產業法定取證截止日/);
 });
 
+test("UK chatbot consultation and NIST Privacy Framework distinguish legal authority from new obligations", async () => {
+  const regulations = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const chatbot = regulations.get("uk-osa-ai-chatbots-illegal-content-consultation-2026");
+  const privacy = regulations.get("us-nist-privacy-framework-11-final-2026");
+
+  assert.equal(chatbot.statusGroup, "草案");
+  assert.match(chatbot.effectiveDate, /尚無生效日.*第 216A 條授權.*2026-04-29/);
+  assert.match(chatbot.articleCount, /6 節.*1–32.*非次級法規條文/);
+  assert.match(chatbot.nextDeadline, /2027-01-26 23:59.*不是合規生效日/);
+  assert.match(chatbot.scope, /內嵌功能.*代理式能力.*純離線/);
+  assert.match(updates.get(chatbot.id).businessImpact, /豁免為定案.*仍須依現行法/);
+  assert.equal(privacy.statusGroup, "指引");
+  assert.match(privacy.articleCount, /43 頁、3 章、附錄 A–C.*附錄 D、E/);
+  assert.match(privacy.effectiveDate, /自願採用.*沒有法定生效日/);
+  assert.match(privacy.scope, /第 1\.2\.2 節.*機器學習、大型語言模型及自動化決策/);
+  assert.match(updates.get(privacy.id).whatChanged, /完整 CSF 2\.0 對照另待發布/);
+});
+
 test("regulatory updates contain actionable compliance analysis", async () => {
   const updates = await readJson("data/updates.json");
   assert.ok(updates.length >= 13);
