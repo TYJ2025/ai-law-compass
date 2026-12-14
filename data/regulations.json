@@ -397,8 +397,8 @@
     "effectiveDate": "不適用（自願採用）",
     "articleCount": "不適用",
     "structure": "2 部・4 函數・19 類別・72 子類別",
-    "transition": "沒有法定過渡期，可立即採用。NIST 已標示 AI RMF 1.0 正在修訂，現行 Playbook 將在新版框架完成後更新；企業應保留版本欄位與變更管理，不宜把 1.0 控制永久寫死。",
-    "nextDeadline": "AI RMF 1.0 修訂進行中",
+    "transition": "沒有法定過渡期。NIST 於 2026-12-09 公開後繼 SI RMF 2.0 初稿；初稿以向下相容為目標，尚非定稿，不取代 1.0。企業應追蹤框架與配套版本，維持現有控制並另做草案差異分析。",
+    "nextDeadline": "2027-02-08：SI RMF 2.0 初稿意見截止，非 1.0 停用或轉換期限",
     "authority": "National Institute of Standards and Technology（NIST）",
     "risk": "中",
     "priority": 4,
@@ -412,11 +412,11 @@
       "Measure：選擇定性與定量方法，測試有效可靠、安全、資安韌性、透明、可解釋、隱私與公平等特性。",
       "Manage：依影響、可能性與資源排定風險優先序，選擇緩解、移轉、避免或接受，並管理殘餘風險。",
       "四個函數應持續循環並保留可追溯證據；框架不是認證，也不取代適用法律、產業標準或契約義務。",
-      "NIST 已公告 1.0 正在修訂，企業應追蹤新版及後續 Playbook，而非把現有版本視為固定不變。"
+      "後繼 SI RMF 2.0 公開初稿保留四個核心函數；未公布最終版或 1.0 的停用日。"
     ],
     "action": "以 Govern／Map／Measure／Manage 建立 AI 治理證據鏈，將每個系統的情境、風險容忍度、評測結果、殘餘風險與核准決策連結，並安排新版發布後的差異分析。",
     "sourceUrl": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
-    "verifiedAt": "2026-08-14"
+    "verifiedAt": "2026-12-15"
   },
   {
     "id": "colorado-admt",

@@ -2671,6 +2671,28 @@ test("UK chatbot consultation and NIST Privacy Framework distinguish legal autho
   assert.match(updates.get(privacy.id).whatChanged, /完整 CSF 2\.0 對照另待發布/);
 });
 
+test("December AI framework, financial and ADM guidance and competition case preserve status and deadlines", async () => {
+  const regs = new Map((await readRegulations()).map((entry) => [entry.id, entry]));
+  const updates = new Map((await readJson("data/updates.json")).map((entry) => [entry.id, entry]));
+  const draft = regs.get("us-nist-si-rmf-20-initial-draft-2026");
+  const raai = regs.get("india-rbi-responsible-ai-adoption-raai-2026");
+  const ico = regs.get("uk-ico-adm-profiling-final-guidance-2026");
+  const cade = updates.get("brazil-cade-meta-whatsapp-ai-formal-proceeding-2026");
+
+  assert.equal(draft.statusGroup, "草案");
+  assert.match(draft.articleCount, /44 頁、2 部、4 個核心函數/);
+  assert.match(draft.nextDeadline, /2027-02-08.*不是企業切換期限/);
+  assert.match(regs.get("nist-ai-rmf").transition, /尚非定稿，不取代 1\.0/);
+  assert.equal(raai.statusGroup, "指引");
+  assert.match(raai.articleCount, /7 部、10 組指引、175 個編號段落/);
+  assert.match(raai.transition, /12 月 3 日的模型風險管理指引/);
+  assert.equal(ico.statusGroup, "指引");
+  assert.match(ico.effectiveDate, /沒有獨立法定施行日.*2026-02-05/);
+  assert.match(ico.detailedOverview, /提供資訊、允許陳述、取得人工介入及質疑決定/);
+  assert.match(cade.keyDate, /08700\.012397\/2025-63.*非終局處分/);
+  assert.match(cade.category, /正式行政程序，未決/);
+});
+
 test("regulatory updates contain actionable compliance analysis", async () => {
   const updates = await readJson("data/updates.json");
   assert.ok(updates.length >= 13);
