@@ -4,6 +4,33 @@ import test from "node:test";
 
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 
+test("December workplace AI, platform competition, and child safety records distinguish legal force", async () => {
+  const regulations = await readJson("data/regulations-research.json");
+  const updates = await readJson("data/updates.json");
+  const taiwan = regulations.find(({ id }) => id === "taiwan-mol-workplace-ai-labour-rights-2026");
+  const cma = regulations.find(({ id }) => id === "uk-cma-meta-whatsapp-ai-interim-directions-2026");
+  const anpd = regulations.find(({ id }) => id === "brazil-anpd-eca-digital-age-assurance-2026");
+  const gemini = updates.find(({ id }) => id === "us-ftc-google-gemini-coppa-proposed-order-2026");
+
+  assert.equal(taiwan.statusGroup, "指引");
+  assert.match(taiwan.effectiveDate, /沒有獨立法定生效日/);
+  assert.match(taiwan.structure, /7 份檢核表/);
+  assert.equal(cma.statusGroup, "生效");
+  assert.match(cma.scope, /\+44/);
+  assert.match(cma.transition, /5 個工作日.*15 個工作日/);
+  assert.equal(anpd.statusGroup, "指引");
+  assert.match(anpd.transition, /2027-03-17.*2027-03-18/);
+  assert.match(anpd.effectiveDate, /2026-03-17/);
+  assert.match(gemini.category, /待法院批准/);
+  assert.match(gemini.keyDate, /5:26-cv-16100/);
+  assert.ok(!regulations.some(({ id }) => id === gemini.id));
+  for (const regulation of [taiwan, cma, anpd]) {
+    assert.equal(regulation.verifiedAt, "2026-12-17");
+    assert.equal(updates.find(({ id }) => id === regulation.id).verifiedAt, regulation.verifiedAt);
+  }
+  assert.equal(gemini.verifiedAt, "2026-12-17");
+});
+
 const readRegulations = async () => [
   ...(await readJson("data/regulations.json")),
   ...(await readJson("data/regulations-research.json")),
@@ -90,6 +117,7 @@ test("researched instruments link to official primary sources", async () => {
     "nstc.gov.tw",
     "fsc.gov.tw",
     "moda.gov.tw",
+    "mol.gov.tw",
     "pdpc.gov.sg",
     "imda.gov.sg",
     "csa.gov.sg",
