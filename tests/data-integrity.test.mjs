@@ -2721,6 +2721,26 @@ test("December AI framework, financial and ADM guidance and competition case pre
   assert.match(cade.category, /正式行政程序，未決/);
 });
 
+test("December evidence consultation, scientific opinion, liability and refunds retain their legal status", async () => {
+  const updates = new Map((await readJson("data/updates.json")).map((item) => [item.id, item]));
+  const nist = updates.get("us-nist-deepfake-forensic-practices-rfi-2026");
+  const opinion = updates.get("eu-ai-scientific-panel-rsi-opinion-2026");
+  const liability = updates.get("uk-northern-ireland-ai-product-liability-guidance-2026");
+  const refund = updates.get("us-ftc-accessibe-refund-claims-2026");
+
+  assert.match(nist.category, /公開徵詢，非標準或規則/);
+  assert.match(nist.keyDate, /2027-02-16.*17:00.*NIST-2026-0232/);
+  assert.match(opinion.keyDate, /2026-11-22.*2026-12-16.*2026-12-17/);
+  assert.match(opinion.businessImpact, /不構成.*第 90 條合格警示/);
+  assert.match(liability.keyDate, /2026-12-09.*轉置立法仍待完成/);
+  assert.match(liability.whatChanged, /獨立軟體.*一般不在/);
+  assert.match(refund.keyDate, /2025-04-22.*2027-03-17/);
+  assert.match(refund.whatChanged, /不是 2026 年另處/);
+  for (const item of [nist, opinion, liability, refund]) {
+    assert.equal(item.verifiedAt, "2026-12-19");
+  }
+});
+
 test("regulatory updates contain actionable compliance analysis", async () => {
   const updates = await readJson("data/updates.json");
   assert.ok(updates.length >= 13);
