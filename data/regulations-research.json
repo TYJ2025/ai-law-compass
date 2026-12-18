@@ -1,5 +1,44 @@
 [
   {
+    "id": "brazil-anpd-mci-eca-transparency-decision-226-2026",
+    "jurisdiction": "巴西",
+    "flag": "BR",
+    "region": "拉丁美洲",
+    "title": "巴西 ANPD 第 226/2026 號決定：平台透明報告",
+    "titleEn": "CD/ANPD Decision No. 226/2026 — MCI and Digital ECA Transparency Reports",
+    "type": "機關決定／初步實施指引",
+    "status": "已公布・釐清現行報告義務與期限",
+    "statusGroup": "指引",
+    "promulgationDate": "2026-12-16（2026-12-15 通過及簽署）",
+    "effectiveDate": "決定未另列生效條款；MCI 母法令 12.975/2026 自 2026-07-20 生效",
+    "articleCount": "官方電子決定 PDF 9 頁；主文 3 節及 3 個附件，非立法條數",
+    "structure": "第 1 節 MCI 年報、第 2 節 ECA Digital 半年報時程、第 3 節後續程序；附件列必要欄位及兩套時程",
+    "transition": "MCI 首期涵蓋 2026-07-20 至 12-31，2027-03-01 前公開；之後按曆年、次年同日。ECA Digital 2026 年下半年報告同樣於 2027-03-01 到期，日後上半年與下半年分別至當年 9 月 1 日、次年 3 月 1 日，直到專門規則發布。",
+    "nextDeadline": "2027-03-01：首份 MCI 年報與 ECA Digital 2026 年下半年報告",
+    "authority": "巴西國家資料保護機關（ANPD）理事會",
+    "risk": "高",
+    "priority": 5,
+    "sectors": [
+      "數位平台",
+      "生成式 AI 與內容治理",
+      "兒少保護",
+      "廣告"
+    ],
+    "scope": "MCI 年報適用於居間處理第三方生成內容（含具 AI 功能）的網路應用提供者，且在巴西單獨或按同集團服務合計超過 500 萬月活躍用戶。ECA Digital 半年報另適用於超過 100 萬名未滿 18 歲註冊用戶的適用服務。",
+    "summary": "ANPD 列出巴西大型第三方內容平台的首份 MCI 年報門檻與內容，並調整 ECA Digital 半年報期限；兩份 2026 年報告可於 2027 年 3 月 1 日一起公開，但須分列兩套義務。",
+    "detailedOverview": "決定公布初步指引，釐清已生效法規的報告作法，而非僅供徵詢的草案。MCI 年報要交代系統性風險管理、通知與申覆、帳戶或內容治理、廣告及付費推廣、計算方法與比例分母；以葡萄牙文聚合報告在網站公開，排除可識別資料及私人通訊，公開時同送 ANPD。合併發布時，企業仍須明確區分兩套法律要求。",
+    "keyPoints": [
+      "MCI 累積適用門檻為居間第三方內容及巴西超過 500 萬月活躍用戶，得按同集團合計。",
+      "ECA Digital 一般門檻為超過 100 萬名未滿 18 歲註冊用戶，不可把月活躍與註冊數混用。",
+      "首份 MCI 年報涵蓋 2026-07-20 至 12-31；更早資料若已系統化，屬建議納入。",
+      "ECA Digital 半年報期限從 8 月 1 日、2 月 1 日改為 9 月 1 日、3 月 1 日。",
+      "兩份報告可合併公開，但內容須區分適用法制；MCI 報告以葡語及聚合資料公開並同步送 ANPD。"
+    ],
+    "action": "用巴西用戶資料分別檢查兩套門檻；指派產品、廣告、信任安全及個資團隊整理計算方法、通知與處理紀錄，預留葡語審核及網站公開時程。",
+    "sourceUrl": "https://www.gov.br/anpd/pt-br/assuntos/relatorios-transparencia/sei_0384262_despacho_decisorio_cd_anpd_226.pdf/@@display-file/file",
+    "verifiedAt": "2026-12-19"
+  },
+  {
     "id": "iso-iec-ts-42119-3-ai-verification-validation-2026",
     "jurisdiction": "國際標準",
     "flag": "ISO",

@@ -104,6 +104,32 @@
     "verifiedAt": "2026-12-19"
   },
   {
+    "id": "brazil-anpd-mci-eca-transparency-decision-226-2026",
+    "date": "2026-12-16",
+    "jurisdiction": "巴西",
+    "flag": "BR",
+    "category": "平台監理／已公布初步實施指引",
+    "importance": "高",
+    "title": "巴西 ANPD 第 226/2026 號決定：平台透明報告",
+    "summary": "ANPD 列出巴西大型第三方內容平台的首份 MCI 年報門檻與內容，並調整 ECA Digital 半年報期限；兩份 2026 年報告可於 2027 年 3 月 1 日一起公開，但須分列兩套義務。",
+    "authority": "巴西國家資料保護機關（ANPD）理事會",
+    "keyDate": "2026-12-15 通過、12-16 公布；首份 MCI 年報與 ECA Digital 2026 年下半年報告 2027-03-01 截止",
+    "affectedCompanies": "MCI 年報適用於居間處理第三方生成內容（含具 AI 功能）的網路應用提供者，且在巴西單獨或按同集團服務合計超過 500 萬月活躍用戶。ECA Digital 半年報另適用於超過 100 萬名未滿 18 歲註冊用戶的適用服務。",
+    "background": "巴西 MCI 網路制度及 ECA Digital 兒少制度各有透明報告義務，適用門檻、報告頻率與涵蓋期間不同。第 226 號決定以初步指引方式明確化 MCI 年報，並更新 ECA Digital 原第 122 號決定日時程。",
+    "whatChanged": "MCI 首期涵蓋 2026-07-20 至 12-31，2027-03-01 前公開；之後按曆年、次年同日。ECA Digital 2026 年下半年報告同樣於 2027-03-01 到期，日後上半年與下半年分別至當年 9 月 1 日、次年 3 月 1 日，直到專門規則發布。",
+    "businessImpact": "決定公布初步指引，釐清已生效法規的報告作法，而非僅供徵詢的草案。MCI 年報要交代系統性風險管理、通知與申覆、帳戶或內容治理、廣告及付費推廣、計算方法與比例分母；以葡萄牙文聚合報告在網站公開，排除可識別資料及私人通訊，公開時同送 ANPD。合併發布時，企業仍須明確區分兩套法律要求。",
+    "keyPoints": [
+      "MCI 累積適用門檻為居間第三方內容及巴西超過 500 萬月活躍用戶，得按同集團合計。",
+      "ECA Digital 一般門檻為超過 100 萬名未滿 18 歲註冊用戶，不可把月活躍與註冊數混用。",
+      "首份 MCI 年報涵蓋 2026-07-20 至 12-31；更早資料若已系統化，屬建議納入。",
+      "ECA Digital 半年報期限從 8 月 1 日、2 月 1 日改為 9 月 1 日、3 月 1 日。",
+      "兩份報告可合併公開，但內容須區分適用法制；MCI 報告以葡語及聚合資料公開並同步送 ANPD。"
+    ],
+    "action": "用巴西用戶資料分別檢查兩套門檻；指派產品、廣告、信任安全及個資團隊整理計算方法、通知與處理紀錄，預留葡語審核及網站公開時程。",
+    "sourceUrl": "https://www.gov.br/anpd/pt-br/assuntos/relatorios-transparencia/sei_0384262_despacho_decisorio_cd_anpd_226.pdf/@@display-file/file",
+    "verifiedAt": "2026-12-19"
+  },
+  {
     "id": "us-ftc-google-gemini-coppa-proposed-order-2026",
     "date": "2026-12-16",
     "jurisdiction": "美國",
