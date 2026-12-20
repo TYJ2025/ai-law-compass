@@ -1,5 +1,31 @@
 [
   {
+    "id": "brazil-anpd-internal-regulation-resolution-36-2026",
+    "date": "2026-12-18",
+    "jurisdiction": "巴西",
+    "flag": "BR",
+    "category": "監管組織／決議已公布、尚未生效",
+    "importance": "中",
+    "title": "巴西 ANPD 新組織規程將於 2027 年 1 月 2 日生效",
+    "summary": "巴西 ANPD 公布新組織規程，明確劃分個資、兒少及平台監管相關部門；生效前未取代原規程，也沒有新增普遍 AI 申報。",
+    "authority": "巴西國家資料保護機關（ANPD）理事會",
+    "keyDate": "2026-12-17 署期、12-18 公布；2027-01-02 生效（主文第 4 條）",
+    "affectedCompanies": "直接規範 ANPD 內部的組織與職能。外部影響主要是依巴西個資、兒少及網路規則與 ANPD 往來的業者應掌握主管單位及程序，而非新增普遍 AI 申報。",
+    "background": "ANPD 在 2025 年臨時措施及 2026 年第 15.352 號法律下改制為監管機關。本次以決議核准新組織規程，讓既有個資、兒少及平台義務由對應部門處理。",
+    "whatChanged": "主文共四條，核准附件並在生效時廢止 2021 年第 1 號規程；不衝突的舊規範保持效力。新架構涵蓋執法、法規與科技創新等部門，以及機關研究與創新任務。",
+    "businessImpact": "對企業最直接的影響是確認案件聯絡與回覆單位。本決議不把監管重組變成新的 AI 許可，也不推延 ANPD 已規定的透明報告期限或企業既有個資事件處理程序。",
+    "keyPoints": [
+      "2026-12-18 公布、2027-01-02 生效；並非仍等待表決的草案。",
+      "舊組織規程廢止，不代表既有個資或平台規範一併失效。",
+      "規程明定機關治理與執法分工，涵蓋數位兒少、女性保護及平台相關職權。",
+      "應以主管機關最新個案通知核對回覆單位，不因組織改制重算法定期限。",
+      "新規程有法定生效日，但無企業通用移轉期或送件期限。"
+    ],
+    "action": "更新巴西監管聯絡及文書升級表，核對由執法或法規部門處理的既有案件；原透明報告與個資事件工作照原時程管理。",
+    "sourceUrl": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-atualiza-regimento-interno-com-a-nova-organizacao-e-funcionamento-da-agencia",
+    "verifiedAt": "2026-12-21"
+  },
+  {
     "id": "uk-northern-ireland-ai-product-liability-guidance-2026",
     "date": "2026-12-18",
     "jurisdiction": "英國",
@@ -156,6 +182,32 @@
     "verifiedAt": "2026-12-17"
   },
   {
+    "id": "vietnam-most-ai-ethics-self-assessment-handbook-2026",
+    "date": "2026-12-15",
+    "jurisdiction": "越南",
+    "flag": "VN",
+    "category": "AI 倫理治理／參考性手冊與試行工具",
+    "importance": "高",
+    "title": "越南發布 AI 倫理六步自評手冊與試行工具",
+    "summary": "越南科技部發布 70 頁手冊與線上自評工具，用六步流程及 60 題把四項國家 AI 倫理原則轉成清單和證據；不新增許可或送件。",
+    "authority": "越南科技部；國家數位科技與數位轉型研究院（NIDiT）",
+    "keyDate": "2026-12-15 發布第 10159 號公文與手冊；母通函 05/2026 早於 2026-03-10 生效",
+    "affectedCompanies": "優先覆蓋越南國家管理與公共服務所用系統。其他在越南從事 AI 開發、供應、部署或使用的本國及境外業者，尤其是中小企業，可自願參考。",
+    "background": "已生效的第 05/2026 號通函適用國家管理與公共服務 AI，並鼓勵其他在越南的 AI 活動採用。這一次公文提供評估工具，應與母通函及高風險法定程序分開看。",
+    "whatChanged": "手冊提供六步流程、四原則對照的 12 項準則與 60 題，以及系統登錄、風險、治理、評估、補救與部署後監測表單。試行工具由組織自行填報並對真實性及正確性負責。",
+    "businessImpact": "公共服務供應商可將手冊用於治理證據與驗收；其他業者可用它查缺補漏。得分不等於產品符合性認證，不取代法定風險分類、必要標示、事件通報或其他適用義務。",
+    "keyPoints": [
+      "第 10159 號公文將手冊及線上試行工具定位為參考。",
+      "六步程序從界定系統到部署後監測；可把表單及證據納入既有治理文件。",
+      "四原則、12 項準則與 60 個詳細問題的得分，不等同法定風險分類或符合性認證。",
+      "公共服務供應商先對照第 05 號通函及契約；私人用途仍應分開核對 AI 法、個資等適用義務。",
+      "若採用線上工具，組織應確認自申報資訊及證據的真實正確。"
+    ],
+    "action": "挑選一個在越南運作的用例，建立角色、用途與受影響對象清單；用表單保留資料來源、人工監督、測試及改善紀錄，另核對高風險符合性程序。",
+    "sourceUrl": "https://nidit.gov.vn/van-ban-thong-bao/van-ban/so-tay-huong-dan-danh-gia-he-thong-ai",
+    "verifiedAt": "2026-12-21"
+  },
+  {
     "id": "taiwan-mol-workplace-ai-labour-rights-2026",
     "date": "2026-12-15",
     "jurisdiction": "臺灣",
@@ -232,6 +284,32 @@
     "action": "保存巴西條款、費率、接取被拒及自家和第三方待遇差異紀錄，並建立替代分發方案。受個案措施直接影響者應核對書面處分與通知。",
     "sourceUrl": "https://www.gov.br/cade/pt-br/assuntos/noticias/cade-instaura-processo-administrativo-contra-a-meta-por-restricoes-a-oferta-de-servicos-de-inteligencia-artificial-no-whatsapp/",
     "verifiedAt": "2026-12-15"
+  },
+  {
+    "id": "uk-aisi-frontier-ai-technical-best-practices-drafts-2026",
+    "date": "2026-12-10",
+    "jurisdiction": "英國",
+    "flag": "GB",
+    "category": "前沿 AI 治理／三份自願討論稿",
+    "importance": "高",
+    "title": "英國 AISI 發布三份前沿 AI 安全實務討論稿",
+    "summary": "AISI 提出前沿模型內部部署監測、研發自動化透明化及重大活動風險文件三份自願草稿，聚焦獨立查核、人工介入和暫停條件。",
+    "authority": "英國內閣辦公室所屬 AI 安全研究所（AISI）",
+    "keyDate": "2026-12-10 公開第 1.0 版供討論；無法定生效日或統一徵詢截止日",
+    "affectedCompanies": "涉及前沿模型研發、高風險內部部署、大規模訓練或治理與獨立稽核的團隊，以及依賴此類安全證據的政府與企業採購方",
+    "background": "英國首相提出維持人類監督及獨立驗證的治理方向後，AISI 按前沿模型風險與既有白宮協議自願承諾提出具體作法，讓控制是否真能生效可用證據檢驗。",
+    "whatChanged": "監測稿有九項主張，涵蓋完整性、人為覆核與介入；研發透明稿有三項原則，涵蓋指標、風險管理及外部稽核；風險文件稿有七項原則，包括啟動條件、風險接受責任與暫停條件。",
+    "businessImpact": "開發商可把三份草稿作為內部治理和稽核準備的選項，例如要求每次重大活動的風險接受都有具名負責人與獨立覆核。採用不等於安全認證，也不是新增面向所有企業的報告、公開詳細資料或事前許可義務。",
+    "keyPoints": [
+      "三份皆為 2026-12-10 發布、供討論的自願第 1.0 版。",
+      "監測稿檢視是否可及時發現、由人覆核並停止有害行為。",
+      "研發透明稿建議把能力成長與研發自動化等指標及外部稽核分開記錄。",
+      "風險文件稿建議高風險活動事前記錄、獨立審查、高層接受風險及設定暫停條件。",
+      "不增訂法定義務，亦不認證採用者已安全。"
+    ],
+    "action": "在一個高風險研發流程試行事前核准及暫停紀錄、驗證監測有效性，並分別界定可向董事會、稽核人、政府或公眾揭露的資料。",
+    "sourceUrl": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+    "verifiedAt": "2026-12-21"
   },
   {
     "id": "india-rbi-responsible-ai-adoption-raai-2026",

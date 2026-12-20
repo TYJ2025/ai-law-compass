@@ -106,6 +106,7 @@ test("researched instruments link to official primary sources", async () => {
     "legifrance.gouv.fr",
     "economie.gouv.fr",
     "vanban.chinhphu.vn",
+    "nidit.gov.vn",
     "cac.gov.cn",
     "miit.gov.cn",
     "isccc.gov.cn",
@@ -2738,6 +2739,28 @@ test("December evidence consultation, scientific opinion, liability and refunds 
   assert.match(refund.whatChanged, /不是 2026 年另處/);
   for (const item of [nist, opinion, liability, refund]) {
     assert.equal(item.verifiedAt, "2026-12-19");
+  }
+});
+
+test("Vietnam ethics instruments, ANPD restructuring, and UK drafts preserve legal force", async () => {
+  const regs = new Map((await readRegulations()).map((item) => [item.id, item]));
+  const updates = new Map((await readJson("data/updates.json")).map((item) => [item.id, item]));
+  const framework = regs.get("vietnam-national-ai-ethics-framework-circular-05-2026");
+  const handbook = regs.get("vietnam-most-ai-ethics-self-assessment-handbook-2026");
+  const anpd = regs.get("brazil-anpd-internal-regulation-resolution-36-2026");
+  const aisi = updates.get("uk-aisi-frontier-ai-technical-best-practices-drafts-2026");
+
+  assert.equal(framework.statusGroup, "生效");
+  assert.match(framework.effectiveDate, /2026-03-10/);
+  assert.match(framework.scope, /公共服務.*其他.*鼓勵/);
+  assert.equal(handbook.statusGroup, "指引");
+  assert.match(handbook.transition, /無新增許可.*送件日/);
+  assert.equal(anpd.statusGroup, "即將生效");
+  assert.match(anpd.effectiveDate, /2027-01-02/);
+  assert.match(anpd.transition, /不與新決議牴觸.*仍有效/);
+  assert.match(aisi.category, /三份自願討論稿/);
+  for (const item of [framework, handbook, anpd, aisi]) {
+    assert.equal(item.verifiedAt, "2026-12-21");
   }
 });
 
