@@ -2764,6 +2764,29 @@ test("Vietnam ethics instruments, ANPD restructuring, and UK drafts preserve leg
   }
 });
 
+test("Brazil vote scheduling and FTC enforcement updates do not imply finality", async () => {
+  const regs = await readRegulations();
+  const bill = regs.find(({ id }) => id === "brazil-ai-bill-2338");
+  const updates = new Map((await readJson("data/updates.json")).map((item) => [item.id, item]));
+  const brazil = updates.get("brazil-pl-2338-house-vote-postponement-2026");
+  const roblox = updates.get("us-ftc-states-roblox-child-safety-complaint-2026");
+  const warning = updates.get("us-ftc-coppa-notice-warning-letters-2026");
+  const reverse = regs.find(({ id }) => id === "us-ftc-doj-reverse-acquihire-hsr-policy-2026");
+
+  assert.equal(bill.statusGroup, "草案");
+  assert.match(bill.articleCount, /85 條.*非定稿/);
+  assert.match(bill.transition, /6 個月及 12 個月.*未起算/);
+  assert.match(brazil.keyDate, /2027 年 2 月，未定確切日/);
+  assert.match(roblox.keyDate, /2026-12-21.*12-22.*2:26-cv-01275.*未決/);
+  assert.match(warning.category, /執法警告，非裁罰/);
+  assert.equal(reverse.statusGroup, "指引");
+  assert.match(reverse.scope, /只有一般聘用或只有非專屬授權/);
+  assert.match(reverse.effectiveDate, /無獨立法定生效日/);
+  for (const item of [bill, brazil, roblox, warning, reverse]) {
+    assert.equal(item.verifiedAt, "2026-12-23");
+  }
+});
+
 test("regulatory updates contain actionable compliance analysis", async () => {
   const updates = await readJson("data/updates.json");
   assert.ok(updates.length >= 13);
