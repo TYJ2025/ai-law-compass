@@ -114,6 +114,7 @@ test("researched instruments link to official primary sources", async () => {
     "msit.go.kr",
     "law.go.kr",
     "ey.gov.tw",
+    "moea.gov.tw",
     "gazette.nat.gov.tw",
     "nstc.gov.tw",
     "fsc.gov.tw",
@@ -2785,6 +2786,25 @@ test("Brazil vote scheduling and FTC enforcement updates do not imply finality",
   for (const item of [bill, brazil, roblox, warning, reverse]) {
     assert.equal(item.verifiedAt, "2026-12-23");
   }
+});
+
+test("December Taiwan copyright, US coordination, and Japan procurement records are not new laws", async () => {
+  const regs = new Map((await readRegulations()).map((item) => [item.id, item]));
+  const updates = new Map((await readJson("data/updates.json")).map((item) => [item.id, item]));
+  const ids = [
+    "taiwan-tipo-generative-ai-copyright-guidance-v1-2026",
+    "us-si-force-federal-enforcement-coordination-memo-2026",
+    "japan-digital-agency-ai-driven-development-ds930-2026",
+  ];
+  for (const id of ids) {
+    assert.equal(regs.get(id).statusGroup, "指引");
+    assert.equal(regs.get(id).verifiedAt, "2026-12-25");
+    assert.equal(updates.get(id).verifiedAt, "2026-12-25");
+  }
+  assert.match(regs.get(ids[0]).status, /不具法律拘束力/);
+  assert.match(regs.get(ids[1]).promulgationDate, /正文未署日期/);
+  assert.match(regs.get(ids[2]).scope, /非政府專案可參照/);
+  assert.match(regs.get(ids[2]).effectiveDate, /招標文件及契約/);
 });
 
 test("regulatory updates contain actionable compliance analysis", async () => {
